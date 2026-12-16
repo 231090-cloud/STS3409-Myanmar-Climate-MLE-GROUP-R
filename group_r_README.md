@@ -20,9 +20,9 @@ Designed with a zero-dependency base R graphics and custom CSS observatory inter
 
 | Member Name | Matric ID | Core Responsibilities |
 | :--- | :--- | :--- |
-| **Siti Syazwani Binti Mohammad Shaiful** | `` | Climatological data ingestion, `-999` sentinel cleaning, ISO date reconstruction, monsoon regime classification, and exploratory time-series/KDE analysis. |
-| **Muhammad Amir Hakim Bin Mohd Fauzan** | `231090` | Analytical derivations of Normal, Gamma, and Weibull log-likelihoods, score functions, Observed Fisher Information, Wilks' profile likelihood CIs, and AIC/BIC theory. |
-| **Manashwinn Rao A/L Krishnasamy** | `` | Shiny observatory architecture (`groupRcompstats.R`), BFGS numerical optimization engine, 2D contour & 1D profile visualizations, and formal scientific manuscript. |
+| **Siti Syazwani Binti Mohammad Shaiful** | `230093` | Data Wrangling & Mathematical Derivation: NASA POWER ingestion pipeline, sentinel {-999} handling, ITCZ seasonal regime stratification, and analytical log-likelihood/score derivations (Normal, Gamma, Weibull). |
+| **Muhammad Amir Hakim Bin Mohd Fauzan** | `231090` | MLE Engine & ShinyR UI/Server Architecture: BFGS optimization, Observed Fisher Information inversion, Brent's root-finding profile likelihood curves, native Shiny dashboard layout, and 3-panel fit diagnostics. |
+| **Manashwinn Rao A/L Krishnasamy** | `229328` | Climatological Analysis & Report Writing: Goodness-of-fit synthesis across ASEAN monsoon regimes, LaTeX typesetting, final manuscript editing, and GitHub repository documentation. |
 
 ---
 

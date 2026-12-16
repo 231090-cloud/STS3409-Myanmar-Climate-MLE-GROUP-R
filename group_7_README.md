@@ -4,7 +4,7 @@ Interactive R Shiny MLE Explorer for ASEAN Climate Indicators
 **Group R** | Bachelor of Science in Statistics with Honours  
 Department of Mathematics and Statistics, Faculty of Science, Universiti Putra Malaysia (UPM)  
 **Course Lecturer:** Dr. Ahmad Hakiim Jamaluddin  
-**Repository:** [sts3409-group-s/Assignment-one](https://github.com/sts3409-group-s/Assignment-one)
+**Repository:** [sts3409-group-r/Assignment-one](https://github.com/231090-cloud/STS3409-ASEAN-Climate-MLE-GROUP-R)
 
 ---
 

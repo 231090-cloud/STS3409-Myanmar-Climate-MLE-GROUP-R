@@ -1,33 +1,48 @@
 # STS3409-ASEAN-Climate-MLE-GROUP-R
 Interactive R Shiny MLE Explorer for ASEAN Climate Indicators
 
-**Group S** | Bachelor of Science in Statistics with Honours  
-Faculty of Science, Universiti Putra Malaysia (UPM)  
-**Lecturer:** Dr. Ahmad Hakiim Jamaluddin  
+**Group R** | Bachelor of Science in Statistics with Honours  
+Department of Mathematics and Statistics, Faculty of Science, Universiti Putra Malaysia (UPM)  
+**Course Lecturer:** Dr. Ahmad Hakiim Jamaluddin  
+**Repository:** [sts3409-group-s/Assignment-one](https://github.com/sts3409-group-s/Assignment-one)
 
 ---
 
-## Team Members
-1. **Siti Syazwani Binti Mohammad Shaiful** (``)
-2. **Muhammad Amir Hakim Bin Mohd Fauzan** (`231090`)
-3. **Manashwinn Rao A/L Krishnasamy** (``)
+## 1. Executive Summary
+
+The **ASEAN Climate & MLE Workbench** is an interactive computational statistics environment built in **R Shiny** (`groupRcompstats.R`) for parametric Maximum Likelihood Estimation (MLE), joint likelihood surface mapping, profile likelihood interval estimation, and multi-model selection across Southeast Asian meteorological regimes.
+
+Designed with a zero-dependency base R graphics and custom CSS observatory interface, the platform eliminates black-box statistical abstractions by pairing exact analytical derivations (score vectors $\nabla \ell(\theta)$, Observed Fisher Information $I(\hat{\theta})$, and sufficient-statistic likelihood surfaces) with real-time visual goodness-of-fit diagnostics.
 
 ---
 
-## Repository Structure
-* `groupRcompstats.R` — Complete single-file R Shiny application (`app.R` equivalent) built with base `shiny` and base R `graphics` (zero external UI/plotting dependencies). Includes:
-  * **Data Loading & Preprocessing (`load_and_clean_climate`):** NASA POWER CSV ingestion (skipping the 12-line metadata header), `-999` sentinel replacement with `NA`, ISO date reconstruction from `YEAR` and `DOY`, seasonal monsoon stratification (`Hot_PreMonsoon`, `SW_Monsoon`, `NE_Cool_Dry`), and an automatic $n = 18,250$ simulated fallback generator if the CSV file is absent.
-  * **Analytical Likelihood & Optimization Engine (`run_mle_engine`):** Exact log-likelihood, negative log-likelihood, and analytical score functions ($\nabla \ell(\theta)$) for **Normal**, **Gamma**, and **Weibull** distributions; BFGS quasi-Newton optimization (`optim(..., method = "BFGS", hessian = TRUE)`); Observed Fisher Information $I(\hat{\theta})$ eigenvalue positive-definiteness checks; asymptotic covariance $I(\hat{\theta})^{-1}$; 95% Wald and true 1D Profile Likelihood confidence intervals (`profile_ci_1d`, `eval_true_profile`); sufficient-statistic 2D joint log-likelihood surface matrices (`compute_ll_surface`); and multi-model `AIC`/`BIC` comparison.
-  * **Observatory Dashboard UI & Server:** Two-pane workspace featuring a dark observatory control rail (tactile variable radio cards, monsoon regime selector, 3-way distribution pills, and automatic zero-day filtering $x > 0$ for Gamma/Weibull) and four analytical tabs:
-    1. **Series & Regimes** — Daily time series with LOWESS trend smoother ($f = 0.08$), empirical kernel density overlay with mean/median markers, and seasonal regime boxplots.
-    2. **Parameter Estimates** — Plain-English model takeaway, 95% Wald and Profile Likelihood CI table with gradient verification, raw optimizer output, and live Normal vs. Gamma vs. Weibull `AIC`/`BIC` ranking.
-    3. **Likelihood Surface** — Joint 2D log-likelihood contour heatmap (`50%`, `90%`, `95%`, `99%` chi-square confidence regions) and true 1D profile log-likelihood peak curves with shaded 95% confidence intervals (cutoff $= -1.92$).
-    4. **Fit Diagnostics** — Fitted PDF density overlay, Q–Q alignment plot with 95% pointwise asymptotic envelope, ECDF alignment annotated with the Kolmogorov–Smirnov $D$ statistic, Observed Fisher Information $I(\hat{\theta})$, and asymptotic covariance $I(\hat{\theta})^{-1}$.
-* `POWER_Point_Daily_19810101_20261209_021d96N_096d09E_LST.csv` — Daily meteorological dataset retrieved from the NASA POWER point archive.
+## 2. Research Team & Role Allocation
+
+| Member Name | Matric ID | Core Responsibilities |
+| :--- | :--- | :--- |
+| **Siti Syazwani Binti Mohammad Shaiful** | `` | Climatological data ingestion, `-999` sentinel cleaning, ISO date reconstruction, monsoon regime classification, and exploratory time-series/KDE analysis. |
+| **Muhammad Amir Hakim Bin Mohd Fauzan** | `231090` | Analytical derivations of Normal, Gamma, and Weibull log-likelihoods, score functions, Observed Fisher Information, Wilks' profile likelihood CIs, and AIC/BIC theory. |
+| **Manashwinn Rao A/L Krishnasamy** | `` | Shiny observatory architecture (`groupRcompstats.R`), BFGS numerical optimization engine, 2D contour & 1D profile visualizations, and formal scientific manuscript. |
 
 ---
 
-## Data Dictionary
+## 3. Repository Architecture
+
+| Directory / File | Module Role | Key Functions & Technical Scope |
+| :--- | :--- | :--- |
+| `groupRcompstats.R` | Complete Standalone App | Self-contained single-file Shiny application (`ui` + `server` + analytical engine). |
+| `app.R` | Modular Entry Point | Launches the Shiny application cleanly via `shiny::runApp()`. |
+| `R/01_data_pipeline.R` | Data Engineering | `load_and_clean_climate()` — parses NASA POWER CSV (skipping 12 header lines), recodes `-999` to `NA`, maps `YEAR` + `DOY` to `Date`, stratifies monsoon seasons, and provides an $n = 18,250$ simulated fallback. |
+| `R/02_likelihood_engines.R` | Analytical Likelihoods | Exact `loglik_*`, `nll_*`, and `score_*` functions for Normal, Gamma, and Weibull; `compute_ll_surface()` (sufficient-statistic 2D matrix); `eval_true_profile()` (analytical/Brent 1D profile evaluator). |
+| `R/03_mle_optimizer.R` | Numerical Inference | `run_mle_engine()` and `profile_ci_1d()` — Method-of-Moments initialization, `BFGS` quasi-Newton optimization, symmetric eigenvalue positive-definiteness check ($\lambda_{\min} > 10^{-10}$), `uniroot` profile CIs, `AIC`, and `BIC`. |
+| `R/04_ui_observatory.R` | Observatory Interface | Custom CSS two-pane layout with dark control rail, tactile variable cards, monsoon selector, 3-way distribution pills, and automated positive-support filtering ($x > 0$). |
+| `R/05_server_diagnostics.R` | Visual Analytics | Reactive server outputs for LOWESS trends, seasonal boxplots, 2D $\chi^2$ contours, 1D profile curves, density overlays, thinned Q–Q plots with 95% asymptotic envelopes, and ECDF with Kolmogorov–Smirnov $D$. |
+| `data/raw/` | Meteorological Archive | Raw NASA POWER daily point observations (`21.96°N, 96.09°E`, Local Solar Time). |
+| `docs/` | Scientific Deliverables | Formal 5-page A4 scientific manuscript (`.docx` / `.pdf`) and peer evaluation matrix. |
+| `tests/` | Verification Suite | Automated checks confirming $\|\nabla \ell(\hat{\theta})\|_\infty < 10^{-5}$ and positive-definite Hessians across all candidate models. |
+---
+
+## 4. Data Dictionary
 Source: **NASA POWER Point Daily Archive** (`21.96°N, 96.09°E`, Local Solar Time), 1 January 1981 – 9 December 2026 (with built-in simulated fallback of $n = 18,250$ daily observations from 1976–2025 when the CSV is not present locally).
 
 | Variable Name | Raw NASA Column | Data Type | Unit | Conversion / Formula | Description |
@@ -42,7 +57,7 @@ Source: **NASA POWER Point Daily Archive** (`21.96°N, 96.09°E`, Local Solar Ti
 
 ---
 
-## How to Run Locally in R / RStudio
+## 5. How to Run Locally in R / RStudio
 1. Ensure R ($\ge 4.0$) and the `shiny` package are installed:
    ```r
    install.packages("shiny")

@@ -1,5 +1,5 @@
 library(shiny)
-source("data_cleaning.R")
+source("group_7_data_cleaning.R")
 
 CLIMATE_DATA <- load_and_clean_climate()
 
